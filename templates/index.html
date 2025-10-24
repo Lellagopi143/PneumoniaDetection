@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pneumonia Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Pneumonia Detection with DenseNet121</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+      <input type="file" name="file" accept="image/*" required>
+      <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+      <div class="result">
+        <h2>{{ prediction }}</h2>
+        {% if img_filename %}
+          <img src="{{ url_for('static', filename=img_filename) }}" 
+               alt="Uploaded Image" class="preview">
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
